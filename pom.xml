@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>d2c1e609-f43e-40a5-8b28-d751621d38da</groupId>
+	<artifactId>dv-error-handling-plugin</artifactId>
+	<version>6.3.0</version>
+	<packaging>mule-extension</packaging>
+
+	<name>API Error Handling Handler</name>
+	<description>Provides standard REST API error responses</description>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+		<!-- Overridden by build.sh -->
+		<repo.id>Datavant-Exchange</repo.id>
+		<repo.url>https://maven.anypoint.mulesoft.com/api/v1/organizations/d2c1e609-f43e-40a5-8b28-d751621d38da/maven</repo.url>
+
+		<!-- XML SDK properties -->
+		<mule.version>4.9.0</mule.version>
+		<mule.extensions.maven.plugin.version>1.6.1</mule.extensions.maven.plugin.version>
+		<app.runtime>4.9.0</app.runtime>
+	</properties>
+
+	<dependencies>
+		<!--Needed to discover the 'xml-based' XmlExtensionLoader -->
+		<dependency>
+			<groupId>org.mule.runtime</groupId>
+			<artifactId>mule-module-extensions-xml-support</artifactId>
+			<version>${mule.version}</version>
+			<scope>provided</scope>
+		</dependency>
+		<!-- EE Dependency: Required for DataWeave -->
+		<dependency>
+			<groupId>com.mulesoft.mule.runtime.modules</groupId>
+			<artifactId>mule-module-spring-config-ee</artifactId>
+			<version>${mule.version}</version>
+			<scope>provided</scope>
+		</dependency>	
+		<dependency>
+			<groupId>com.mulesoft.licm</groupId>
+			<artifactId>licm</artifactId>
+			<version>2.1.12</version>
+			<scope>provided</scope>
+		</dependency>	
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<!-- Build plugin for XML SDK extension -->
+				<groupId>org.mule.runtime.plugins</groupId>
+				<artifactId>mule-extensions-maven-plugin</artifactId>
+				<version>${mule.extensions.maven.plugin.version}</version>
+				<extensions>true</extensions>
+			</plugin>
+			
+			<!-- MUnit: Definition is required even if MUnit is not used -->
+            <plugin>
+                <groupId>com.mulesoft.munit</groupId>
+                <artifactId>munit-extensions-maven-plugin</artifactId>
+				<dependencies>
+					<dependency>
+						<!-- Ensure using correct version for runtime.  This plugin may not have latest in its POM. -->
+						<groupId> org.mule.runtime</groupId>
+						<artifactId>mule-core</artifactId>
+						<version>${mule.version}</version>
+					</dependency>
+				</dependencies>
+            </plugin>
+		</plugins>
+	</build>
+	
+	<pluginRepositories>
+		<pluginRepository> 
+			<id>mulesoft-releases</id>
+			<name>mulesoft release repository</name> 
+			<layout>default</layout> 
+			<url>https://repository.mulesoft.org/releases/</url>
+			<snapshots>   
+				<enabled>false</enabled>
+			</snapshots> 
+		</pluginRepository>
+	</pluginRepositories>
+
+    <distributionManagement>
+        <!-- Target Anypoint Organization Repository -->
+        <repository>
+            <id>Datavant-Exchange</id>
+            <name>Anypoint Exchange V3</name>
+            <url>https://maven.anypoint.mulesoft.com/api/v2/organizations/${project.groupId}/maven</url>
+            <layout>default</layout>
+        </repository>
+    </distributionManagement>
+	
+	<repositories>
+	   <repository>
+            <id>MuleRepository</id>
+            <name>Mule Release Repository</name>
+            <url>https://repository.mulesoft.org/nexus/content/repositories/releases-ee/</url>
+            <layout>default</layout>
+        </repository>
+        <repository>
+            <id>anypoint-exchange-v3</id>
+            <name>Anypoint Exchange</name>
+            <url>https://maven.anypoint.mulesoft.com/api/v3/maven</url>
+            <layout>default</layout>
+        </repository>
+        <repository>
+            <id>mulesoft-releases</id>
+            <name>MuleSoft Releases Repository</name>
+            <url>https://repository.mulesoft.org/releases/</url>
+            <layout>default</layout>
+        </repository>
+	</repositories>
+
+</project>
